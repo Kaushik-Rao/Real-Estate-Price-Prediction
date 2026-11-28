@@ -1,0 +1,2139 @@
+{
+  "model_name": "local_scaling_ridge",
+  "model_class": "Ridge",
+  "trained_at": "2026-11-28T12:19:29+00:00",
+  "versions": {
+    "python": "3.11.9",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "joblib": "1.6.0"
+  },
+  "metrics": {
+    "r2": 0.886121,
+    "rmse": 36.067735,
+    "mae": 15.162432,
+    "cv_r2_mean": 0.894005,
+    "cv_r2_std": 0.003855,
+    "cv_r2_scores": [
+      0.890268,
+      0.890971,
+      0.89481,
+      0.899974
+    ],
+    "train_r2": 0.917098,
+    "n_train": 5616,
+    "n_test": 1404,
+    "price_unit": "lakh",
+    "confidence": "medium"
+  },
+  "baseline": {
+    "model": "baseline_linear",
+    "cv_r2_mean": 0.859237,
+    "holdout_r2": 0.773961,
+    "holdout_rmse": 50.814587,
+    "holdout_mae": 18.652032,
+    "published_holdout_r2": 0.8407
+  },
+  "improvement": {
+    "r2_delta": 0.11216,
+    "rmse_delta": 14.746852
+  },
+  "stability": {
+    "baseline_linear": {
+      "seeds": [
+        10,
+        42,
+        0,
+        1,
+        7
+      ],
+      "r2_scores": [
+        0.83746,
+        0.773961,
+        0.804783,
+        0.829,
+        0.828952
+      ],
+      "r2_mean": 0.814831,
+      "r2_std": 0.023167,
+      "r2_min": 0.773961,
+      "r2_max": 0.83746
+    },
+    "linear_regression": {
+      "seeds": [
+        10,
+        42,
+        0,
+        1,
+        7
+      ],
+      "r2_scores": [
+        0.835234,
+        0.789584,
+        0.817015,
+        0.859897,
+        0.817782
+      ],
+      "r2_mean": 0.823902,
+      "r2_std": 0.023181,
+      "r2_min": 0.789584,
+      "r2_max": 0.859897
+    },
+    "local_scaling_ridge": {
+      "seeds": [
+        10,
+        42,
+        0,
+        1,
+        7
+      ],
+      "r2_scores": [
+        0.907975,
+        0.886121,
+        0.921864,
+        0.884553,
+        0.856735
+      ],
+      "r2_mean": 0.891449,
+      "r2_std": 0.022267,
+      "r2_min": 0.856735,
+      "r2_max": 0.921864
+    }
+  },
+  "benchmark": [
+    {
+      "model": "baseline_linear",
+      "status": "ok",
+      "note": "The original notebook's recipe: area + rooms + one-hot locality.",
+      "best_params": {},
+      "cv_r2_mean": 0.859237,
+      "cv_r2_std": 0.0,
+      "cv_r2_scores": [
+        0.859237
+      ],
+      "holdout_r2": 0.773961,
+      "holdout_rmse": 50.814587,
+      "holdout_mae": 18.652032
+    },
+    {
+      "model": "linear_regression",
+      "status": "ok",
+      "note": "Same encoding as the baseline, with the extra features.",
+      "best_params": {},
+      "cv_r2_mean": 0.85723,
+      "cv_r2_std": 0.0,
+      "cv_r2_scores": [
+        0.85723
+      ],
+      "holdout_r2": 0.789584,
+      "holdout_rmse": 49.027062,
+      "holdout_mae": 18.45807
+    },
+    {
+      "model": "ridge",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__alpha": 0.1
+      },
+      "cv_r2_mean": 0.817783,
+      "cv_r2_std": 0.045693,
+      "cv_r2_scores": [
+        0.857235,
+        0.854551,
+        0.815296,
+        0.744048
+      ],
+      "holdout_r2": 0.788698,
+      "holdout_rmse": 49.130093,
+      "holdout_mae": 18.46499
+    },
+    {
+      "model": "lasso",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__alpha": 0.1
+      },
+      "cv_r2_mean": 0.745738,
+      "cv_r2_std": 0.058082,
+      "cv_r2_scores": [
+        0.826269,
+        0.719485,
+        0.69146
+      ],
+      "holdout_r2": 0.747359,
+      "holdout_rmse": 53.721485,
+      "holdout_mae": 21.399423
+    },
+    {
+      "model": "random_forest",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "cv_r2_mean": 0.798564,
+      "cv_r2_std": 0.027687,
+      "cv_r2_scores": [
+        0.828824,
+        0.770869,
+        0.823554,
+        0.771009
+      ],
+      "holdout_r2": 0.653013,
+      "holdout_rmse": 62.958313,
+      "holdout_mae": 17.310771
+    },
+    {
+      "model": "extra_trees",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "cv_r2_mean": 0.809235,
+      "cv_r2_std": 0.013284,
+      "cv_r2_scores": [
+        0.824657,
+        0.796497,
+        0.820184,
+        0.795602
+      ],
+      "holdout_r2": 0.723326,
+      "holdout_rmse": 56.218645,
+      "holdout_mae": 16.609291
+    },
+    {
+      "model": "gradient_boosting",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__learning_rate": 0.1,
+        "model__max_depth": 3,
+        "model__n_estimators": 300
+      },
+      "cv_r2_mean": 0.847708,
+      "cv_r2_std": 0.007885,
+      "cv_r2_scores": [
+        0.839823,
+        0.855593
+      ],
+      "holdout_r2": 0.68374,
+      "holdout_rmse": 60.106058,
+      "holdout_mae": 18.565714
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_leaf_nodes": 63
+      },
+      "cv_r2_mean": 0.73626,
+      "cv_r2_std": 0.00174,
+      "cv_r2_scores": [
+        0.737832,
+        0.738005,
+        0.735346,
+        0.733859
+      ],
+      "holdout_r2": 0.665671,
+      "holdout_rmse": 61.799248,
+      "holdout_mae": 20.507331
+    },
+    {
+      "model": "local_scaling_linear",
+      "status": "ok",
+      "note": "Every locality learns its own price slope, not just an offset.",
+      "best_params": {},
+      "cv_r2_mean": 0.890135,
+      "cv_r2_std": 0.0,
+      "cv_r2_scores": [
+        0.890135
+      ],
+      "holdout_r2": 0.9122,
+      "holdout_rmse": 31.669632,
+      "holdout_mae": 14.974218
+    },
+    {
+      "model": "local_scaling_ridge",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__alpha": 100.0
+      },
+      "cv_r2_mean": 0.894005,
+      "cv_r2_std": 0.003855,
+      "cv_r2_scores": [
+        0.890268,
+        0.890971,
+        0.89481,
+        0.899974
+      ],
+      "holdout_r2": 0.886121,
+      "holdout_rmse": 36.067735,
+      "holdout_mae": 15.162432
+    },
+    {
+      "model": "local_scaling_lasso",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__alpha": 0.1
+      },
+      "cv_r2_mean": 0.630284,
+      "cv_r2_std": 0.370136,
+      "cv_r2_scores": [
+        0.897474,
+        0.879666,
+        0.74683,
+        -0.002834
+      ],
+      "holdout_r2": 0.900308,
+      "holdout_rmse": 33.746296,
+      "holdout_mae": 15.219757
+    }
+  ],
+  "best_params": {
+    "model__alpha": 100.0
+  },
+  "residual_quantiles": {
+    "p05": -30.876406,
+    "p95": 40.039894
+  },
+  "locations": [
+    "1st Block Jayanagar",
+    "1st Phase JP Nagar",
+    "2nd Phase Judicial Layout",
+    "2nd Stage Nagarbhavi",
+    "5th Block Hbr Layout",
+    "5th Phase JP Nagar",
+    "6th Phase JP Nagar",
+    "7th Phase JP Nagar",
+    "8th Phase JP Nagar",
+    "9th Phase JP Nagar",
+    "AECS Layout",
+    "Abbigere",
+    "Akshaya Nagar",
+    "Ambalipura",
+    "Ambedkar Nagar",
+    "Amruthahalli",
+    "Anandapura",
+    "Ananth Nagar",
+    "Anekal",
+    "Anjanapura",
+    "Ardendale",
+    "Arekere",
+    "Attibele",
+    "BEML Layout",
+    "BTM 2nd Stage",
+    "BTM Layout",
+    "Babusapalaya",
+    "Badavala Nagar",
+    "Balagere",
+    "Banashankari",
+    "Banashankari Stage II",
+    "Banashankari Stage III",
+    "Banashankari Stage V",
+    "Banashankari Stage VI",
+    "Banaswadi",
+    "Banjara Layout",
+    "Bannerghatta",
+    "Bannerghatta Road",
+    "Basavangudi",
+    "Basaveshwara Nagar",
+    "Battarahalli",
+    "Begur",
+    "Begur Road",
+    "Bellandur",
+    "Benson Town",
+    "Bharathi Nagar",
+    "Bhoganhalli",
+    "Billekahalli",
+    "Binny Pete",
+    "Bisuvanahalli",
+    "Bommanahalli",
+    "Bommasandra",
+    "Bommasandra Industrial Area",
+    "Bommenahalli",
+    "Brookefield",
+    "Budigere",
+    "CV Raman Nagar",
+    "Chamrajpet",
+    "Chandapura",
+    "Channasandra",
+    "Chikka Tirupathi",
+    "Chikkabanavar",
+    "Chikkalasandra",
+    "Choodasandra",
+    "Cooke Town",
+    "Cox Town",
+    "Cunningham Road",
+    "Dasanapura",
+    "Dasarahalli",
+    "Devanahalli",
+    "Devarachikkanahalli",
+    "Dodda Nekkundi",
+    "Doddaballapur",
+    "Doddakallasandra",
+    "Doddathoguru",
+    "Domlur",
+    "Dommasandra",
+    "EPIP Zone",
+    "Electronic City",
+    "Electronic City Phase II",
+    "Electronics City Phase 1",
+    "Frazer Town",
+    "GM Palaya",
+    "Garudachar Palya",
+    "Giri Nagar",
+    "Gollarapalya Hosahalli",
+    "Gottigere",
+    "Green Glen Layout",
+    "Gubbalala",
+    "Gunjur",
+    "HAL 2nd Stage",
+    "HBR Layout",
+    "HRBR Layout",
+    "HSR Layout",
+    "Haralur Road",
+    "Harlur",
+    "Hebbal",
+    "Hebbal Kempapura",
+    "Hegde Nagar",
+    "Hennur",
+    "Hennur Road",
+    "Hoodi",
+    "Horamavu Agara",
+    "Horamavu Banaswadi",
+    "Hormavu",
+    "Hosa Road",
+    "Hosakerehalli",
+    "Hoskote",
+    "Hosur Road",
+    "Hulimavu",
+    "ISRO Layout",
+    "ITPL",
+    "Iblur Village",
+    "Indira Nagar",
+    "JP Nagar",
+    "Jakkur",
+    "Jalahalli",
+    "Jalahalli East",
+    "Jigani",
+    "Judicial Layout",
+    "KR Puram",
+    "Kadubeesanahalli",
+    "Kadugodi",
+    "Kaggadasapura",
+    "Kaggalipura",
+    "Kaikondrahalli",
+    "Kalena Agrahara",
+    "Kalyan nagar",
+    "Kambipura",
+    "Kammanahalli",
+    "Kammasandra",
+    "Kanakapura",
+    "Kanakpura Road",
+    "Kannamangala",
+    "Karuna Nagar",
+    "Kasavanhalli",
+    "Kasturi Nagar",
+    "Kathriguppe",
+    "Kaval Byrasandra",
+    "Kenchenahalli",
+    "Kengeri",
+    "Kengeri Satellite Town",
+    "Kereguddadahalli",
+    "Kodichikkanahalli",
+    "Kodigehaali",
+    "Kodigehalli",
+    "Kodihalli",
+    "Kogilu",
+    "Konanakunte",
+    "Koramangala",
+    "Kothannur",
+    "Kothanur",
+    "Kudlu",
+    "Kudlu Gate",
+    "Kumaraswami Layout",
+    "Kundalahalli",
+    "LB Shastri Nagar",
+    "Laggere",
+    "Lakshminarayana Pura",
+    "Lingadheeranahalli",
+    "Magadi Road",
+    "Mahadevpura",
+    "Mahalakshmi Layout",
+    "Mallasandra",
+    "Malleshpalya",
+    "Malleshwaram",
+    "Marathahalli",
+    "Margondanahalli",
+    "Marsur",
+    "Mico Layout",
+    "Munnekollal",
+    "Murugeshpalya",
+    "Mysore Road",
+    "NGR Layout",
+    "NRI Layout",
+    "Nagarbhavi",
+    "Nagasandra",
+    "Nagavara",
+    "Nagavarapalya",
+    "Narayanapura",
+    "Neeladri Nagar",
+    "Nehru Nagar",
+    "OMBR Layout",
+    "Old Airport Road",
+    "Old Madras Road",
+    "Padmanabhanagar",
+    "Pai Layout",
+    "Panathur",
+    "Parappana Agrahara",
+    "Pattandur Agrahara",
+    "Poorna Pragna Layout",
+    "Prithvi Layout",
+    "R.T. Nagar",
+    "Rachenahalli",
+    "Raja Rajeshwari Nagar",
+    "Rajaji Nagar",
+    "Rajiv Nagar",
+    "Ramagondanahalli",
+    "Ramamurthy Nagar",
+    "Rayasandra",
+    "Sahakara Nagar",
+    "Sanjay nagar",
+    "Sarakki Nagar",
+    "Sarjapur",
+    "Sarjapur  Road",
+    "Sarjapura - Attibele Road",
+    "Sector 2 HSR Layout",
+    "Sector 7 HSR Layout",
+    "Seegehalli",
+    "Shampura",
+    "Shivaji Nagar",
+    "Singasandra",
+    "Somasundara Palya",
+    "Sompura",
+    "Sonnenahalli",
+    "Subramanyapura",
+    "Sultan Palaya",
+    "TC Palaya",
+    "Talaghattapura",
+    "Thanisandra",
+    "Thigalarapalya",
+    "Thubarahalli",
+    "Tindlu",
+    "Tumkur Road",
+    "Ulsoor",
+    "Uttarahalli",
+    "Varthur",
+    "Varthur Road",
+    "Vasanthapura",
+    "Vidyaranyapura",
+    "Vijayanagar",
+    "Vishveshwarya Layout",
+    "Vishwapriya Layout",
+    "Vittasandra",
+    "Whitefield",
+    "Yelachenahalli",
+    "Yelahanka",
+    "Yelahanka New Town",
+    "Yelenahalli",
+    "Yeshwanthpur"
+  ],
+  "feature_importances": [
+    {
+      "feature": "Total area (sq ft)",
+      "raw_feature": "numeric__total_sqft",
+      "importance": 47.084754
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=Cunningham Road__slope",
+      "importance": 22.850046
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=Rajaji Nagar__slope",
+      "importance": 18.837347
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=other__slope",
+      "importance": 17.068509
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=Indira Nagar__slope",
+      "importance": 14.476134
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=Banashankari Stage II__slope",
+      "importance": 10.365824
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=Koramangala__slope",
+      "importance": 9.963278
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=Malleshwaram__slope",
+      "importance": 9.695809
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=Benson Town__slope",
+      "importance": 7.836243
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=Judicial Layout__slope",
+      "importance": 7.405229
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=1st Block Jayanagar__slope",
+      "importance": 7.168225
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=Hosakerehalli__slope",
+      "importance": 6.77202
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=BTM 2nd Stage__slope",
+      "importance": 6.498157
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=Hebbal__slope",
+      "importance": 5.806197
+    },
+    {
+      "feature": "Slope",
+      "raw_feature": "locality__location=Cooke Town__slope",
+      "importance": 5.450401
+    }
+  ],
+  "grouped_importances": [
+    {
+      "feature": "Locality price slope",
+      "raw_feature": "locality__slope",
+      "importance": 1.0,
+      "absolute": 381.861341
+    },
+    {
+      "feature": "Locality base price",
+      "raw_feature": "locality__base",
+      "importance": 0.369874,
+      "absolute": 141.240759
+    },
+    {
+      "feature": "Total area",
+      "raw_feature": "numeric__total_sqft",
+      "importance": 0.123303,
+      "absolute": 47.084754
+    },
+    {
+      "feature": "Bathrooms",
+      "raw_feature": "numeric__bath",
+      "importance": 0.011845,
+      "absolute": 4.523003
+    },
+    {
+      "feature": "Bedrooms",
+      "raw_feature": "numeric__bhk",
+      "importance": 0.007316,
+      "absolute": 2.793653
+    },
+    {
+      "feature": "Area per bedroom",
+      "raw_feature": "numeric__sqft_per_bhk",
+      "importance": 0.007247,
+      "absolute": 2.767282
+    },
+    {
+      "feature": "Ready to move",
+      "raw_feature": "categorical__ready_to_move",
+      "importance": 0.000363,
+      "absolute": 0.138797
+    },
+    {
+      "feature": "Balconies",
+      "raw_feature": "numeric__balcony",
+      "importance": 0.000356,
+      "absolute": 0.135899
+    }
+  ],
+  "location_stats": [
+    {
+      "location": "Cunningham Road",
+      "count": 10,
+      "median_price_per_sqft": 19722.222222222223,
+      "median_price": 781.5
+    },
+    {
+      "location": "HAL 2nd Stage",
+      "count": 4,
+      "median_price_per_sqft": 19326.37335321899,
+      "median_price": 400.0
+    },
+    {
+      "location": "Giri Nagar",
+      "count": 7,
+      "median_price_per_sqft": 16666.666666666668,
+      "median_price": 400.0
+    },
+    {
+      "location": "Benson Town",
+      "count": 9,
+      "median_price_per_sqft": 15139.003578309937,
+      "median_price": 280.0
+    },
+    {
+      "location": "2nd Stage Nagarbhavi",
+      "count": 3,
+      "median_price_per_sqft": 15033.333333333334,
+      "median_price": 230.0
+    },
+    {
+      "location": "Rajaji Nagar",
+      "count": 56,
+      "median_price_per_sqft": 14498.124434096495,
+      "median_price": 265.0
+    },
+    {
+      "location": "1st Block Jayanagar",
+      "count": 7,
+      "median_price_per_sqft": 12533.333333333334,
+      "median_price": 235.0
+    },
+    {
+      "location": "Malleshwaram",
+      "count": 35,
+      "median_price_per_sqft": 12500.0,
+      "median_price": 275.0
+    },
+    {
+      "location": "Sarakki Nagar",
+      "count": 6,
+      "median_price_per_sqft": 12257.874139062258,
+      "median_price": 265.0
+    },
+    {
+      "location": "Indira Nagar",
+      "count": 31,
+      "median_price_per_sqft": 11995.386389850059,
+      "median_price": 200.0
+    },
+    {
+      "location": "Koramangala",
+      "count": 40,
+      "median_price_per_sqft": 10896.365629479718,
+      "median_price": 160.0
+    },
+    {
+      "location": "Cooke Town",
+      "count": 9,
+      "median_price_per_sqft": 10869.565217391304,
+      "median_price": 250.0
+    },
+    {
+      "location": "Kodihalli",
+      "count": 9,
+      "median_price_per_sqft": 10400.0,
+      "median_price": 260.0
+    },
+    {
+      "location": "Basavangudi",
+      "count": 10,
+      "median_price_per_sqft": 10000.0,
+      "median_price": 134.5
+    },
+    {
+      "location": "Frazer Town",
+      "count": 25,
+      "median_price_per_sqft": 9927.21979621543,
+      "median_price": 200.0
+    },
+    {
+      "location": "Hosakerehalli",
+      "count": 17,
+      "median_price_per_sqft": 9879.032258064517,
+      "median_price": 245.0
+    },
+    {
+      "location": "Banashankari Stage II",
+      "count": 12,
+      "median_price_per_sqft": 9431.845027167494,
+      "median_price": 137.5
+    },
+    {
+      "location": "Ulsoor",
+      "count": 11,
+      "median_price_per_sqft": 9250.0,
+      "median_price": 125.0
+    },
+    {
+      "location": "Hebbal Kempapura",
+      "count": 21,
+      "median_price_per_sqft": 9243.697478991597,
+      "median_price": 170.0
+    },
+    {
+      "location": "Marsur",
+      "count": 2,
+      "median_price_per_sqft": 9027.777777777777,
+      "median_price": 132.5
+    },
+    {
+      "location": "Chamrajpet",
+      "count": 9,
+      "median_price_per_sqft": 8947.368421052632,
+      "median_price": 120.0
+    },
+    {
+      "location": "Binny Pete",
+      "count": 11,
+      "median_price_per_sqft": 8620.689655172413,
+      "median_price": 139.0
+    },
+    {
+      "location": "Mahalakshmi Layout",
+      "count": 4,
+      "median_price_per_sqft": 8581.201137171287,
+      "median_price": 130.0
+    },
+    {
+      "location": "Sector 7 HSR Layout",
+      "count": 11,
+      "median_price_per_sqft": 8500.42992261393,
+      "median_price": 145.0
+    },
+    {
+      "location": "1st Phase JP Nagar",
+      "count": 15,
+      "median_price_per_sqft": 8333.333333333334,
+      "median_price": 100.0
+    },
+    {
+      "location": "Kodigehalli",
+      "count": 3,
+      "median_price_per_sqft": 8091.603053435115,
+      "median_price": 98.0
+    },
+    {
+      "location": "Bommenahalli",
+      "count": 8,
+      "median_price_per_sqft": 8059.773310521814,
+      "median_price": 135.0
+    },
+    {
+      "location": "Domlur",
+      "count": 20,
+      "median_price_per_sqft": 8047.619047619048,
+      "median_price": 130.0
+    },
+    {
+      "location": "Judicial Layout",
+      "count": 9,
+      "median_price_per_sqft": 7792.860734037205,
+      "median_price": 155.0
+    },
+    {
+      "location": "Doddaballapur",
+      "count": 7,
+      "median_price_per_sqft": 7738.0952380952385,
+      "median_price": 200.0
+    },
+    {
+      "location": "Nagavarapalya",
+      "count": 8,
+      "median_price_per_sqft": 7624.113475177304,
+      "median_price": 68.5
+    },
+    {
+      "location": "Cox Town",
+      "count": 9,
+      "median_price_per_sqft": 7600.0,
+      "median_price": 120.0
+    },
+    {
+      "location": "Kundalahalli",
+      "count": 38,
+      "median_price_per_sqft": 7516.1059413027915,
+      "median_price": 105.0
+    },
+    {
+      "location": "Basaveshwara Nagar",
+      "count": 9,
+      "median_price_per_sqft": 7500.0,
+      "median_price": 90.0
+    },
+    {
+      "location": "Thigalarapalya",
+      "count": 33,
+      "median_price_per_sqft": 7475.317348377997,
+      "median_price": 153.0
+    },
+    {
+      "location": "Iblur Village",
+      "count": 19,
+      "median_price_per_sqft": 7452.725250278087,
+      "median_price": 200.0
+    },
+    {
+      "location": "Old Airport Road",
+      "count": 29,
+      "median_price_per_sqft": 7397.769516728625,
+      "median_price": 194.0
+    },
+    {
+      "location": "Hebbal",
+      "count": 91,
+      "median_price_per_sqft": 7294.117647058823,
+      "median_price": 121.0
+    },
+    {
+      "location": "Karuna Nagar",
+      "count": 7,
+      "median_price_per_sqft": 7237.81388478582,
+      "median_price": 165.0
+    },
+    {
+      "location": "Jalahalli",
+      "count": 23,
+      "median_price_per_sqft": 7000.0,
+      "median_price": 76.77
+    },
+    {
+      "location": "R.T. Nagar",
+      "count": 18,
+      "median_price_per_sqft": 6994.071146245059,
+      "median_price": 102.5
+    },
+    {
+      "location": "Bannerghatta",
+      "count": 9,
+      "median_price_per_sqft": 6981.981981981982,
+      "median_price": 110.0
+    },
+    {
+      "location": "7th Phase JP Nagar",
+      "count": 86,
+      "median_price_per_sqft": 6954.3650793650795,
+      "median_price": 93.5
+    },
+    {
+      "location": "Sanjay nagar",
+      "count": 12,
+      "median_price_per_sqft": 6889.830508474576,
+      "median_price": 85.0
+    },
+    {
+      "location": "HRBR Layout",
+      "count": 11,
+      "median_price_per_sqft": 6805.555555555556,
+      "median_price": 90.0
+    },
+    {
+      "location": "EPIP Zone",
+      "count": 15,
+      "median_price_per_sqft": 6804.536357571715,
+      "median_price": 102.0
+    },
+    {
+      "location": "Harlur",
+      "count": 45,
+      "median_price_per_sqft": 6666.666666666667,
+      "median_price": 88.0
+    },
+    {
+      "location": "Kammanahalli",
+      "count": 7,
+      "median_price_per_sqft": 6666.666666666667,
+      "median_price": 80.0
+    },
+    {
+      "location": "Vijayanagar",
+      "count": 29,
+      "median_price_per_sqft": 6643.869076697606,
+      "median_price": 86.0
+    },
+    {
+      "location": "Green Glen Layout",
+      "count": 28,
+      "median_price_per_sqft": 6639.443951327708,
+      "median_price": 113.5
+    },
+    {
+      "location": "Hegde Nagar",
+      "count": 33,
+      "median_price_per_sqft": 6600.0,
+      "median_price": 122.0
+    },
+    {
+      "location": "Rajiv Nagar",
+      "count": 10,
+      "median_price_per_sqft": 6581.196581196582,
+      "median_price": 129.0
+    },
+    {
+      "location": "Konanakunte",
+      "count": 7,
+      "median_price_per_sqft": 6561.085972850678,
+      "median_price": 160.0
+    },
+    {
+      "location": "Tumkur Road",
+      "count": 20,
+      "median_price_per_sqft": 6540.616470062413,
+      "median_price": 83.5
+    },
+    {
+      "location": "6th Phase JP Nagar",
+      "count": 14,
+      "median_price_per_sqft": 6535.803662836992,
+      "median_price": 84.0
+    },
+    {
+      "location": "Whitefield",
+      "count": 238,
+      "median_price_per_sqft": 6508.754208754209,
+      "median_price": 99.63
+    },
+    {
+      "location": "Lingadheeranahalli",
+      "count": 18,
+      "median_price_per_sqft": 6506.238859180035,
+      "median_price": 111.5
+    },
+    {
+      "location": "Ambedkar Nagar",
+      "count": 26,
+      "median_price_per_sqft": 6497.375474648202,
+      "median_price": 121.5
+    },
+    {
+      "location": "Balagere",
+      "count": 28,
+      "median_price_per_sqft": 6484.669553787389,
+      "median_price": 66.5
+    },
+    {
+      "location": "Thubarahalli",
+      "count": 14,
+      "median_price_per_sqft": 6475.806451612903,
+      "median_price": 78.5
+    },
+    {
+      "location": "Shivaji Nagar",
+      "count": 7,
+      "median_price_per_sqft": 6470.588235294118,
+      "median_price": 90.0
+    },
+    {
+      "location": "Talaghattapura",
+      "count": 26,
+      "median_price_per_sqft": 6403.987623350775,
+      "median_price": 126.5
+    },
+    {
+      "location": "Yeshwanthpur",
+      "count": 33,
+      "median_price_per_sqft": 6400.0,
+      "median_price": 80.0
+    },
+    {
+      "location": "Lakshminarayana Pura",
+      "count": 24,
+      "median_price_per_sqft": 6399.317406143345,
+      "median_price": 75.0
+    },
+    {
+      "location": "BTM 2nd Stage",
+      "count": 22,
+      "median_price_per_sqft": 6396.103896103896,
+      "median_price": 77.5
+    },
+    {
+      "location": "Prithvi Layout",
+      "count": 8,
+      "median_price_per_sqft": 6379.437869822485,
+      "median_price": 86.25
+    },
+    {
+      "location": "JP Nagar",
+      "count": 33,
+      "median_price_per_sqft": 6363.636363636364,
+      "median_price": 78.0
+    },
+    {
+      "location": "Panathur",
+      "count": 27,
+      "median_price_per_sqft": 6363.636363636364,
+      "median_price": 76.0
+    },
+    {
+      "location": "Kaikondrahalli",
+      "count": 11,
+      "median_price_per_sqft": 6352.941176470588,
+      "median_price": 81.5
+    },
+    {
+      "location": "Badavala Nagar",
+      "count": 9,
+      "median_price_per_sqft": 6328.647925033467,
+      "median_price": 94.55
+    },
+    {
+      "location": "Sarjapur  Road",
+      "count": 188,
+      "median_price_per_sqft": 6310.114329068885,
+      "median_price": 96.5
+    },
+    {
+      "location": "Thanisandra",
+      "count": 106,
+      "median_price_per_sqft": 6303.220386957752,
+      "median_price": 88.0
+    },
+    {
+      "location": "Jakkur",
+      "count": 43,
+      "median_price_per_sqft": 6265.060240963855,
+      "median_price": 100.0
+    },
+    {
+      "location": "Padmanabhanagar",
+      "count": 12,
+      "median_price_per_sqft": 6176.470588235294,
+      "median_price": 77.5
+    },
+    {
+      "location": "OMBR Layout",
+      "count": 11,
+      "median_price_per_sqft": 6153.846153846154,
+      "median_price": 66.0
+    },
+    {
+      "location": "Old Madras Road",
+      "count": 34,
+      "median_price_per_sqft": 6132.146713623307,
+      "median_price": 89.0
+    },
+    {
+      "location": "Brookefield",
+      "count": 29,
+      "median_price_per_sqft": 6129.5971978984235,
+      "median_price": 80.0
+    },
+    {
+      "location": "Hosur Road",
+      "count": 21,
+      "median_price_per_sqft": 6098.283007696862,
+      "median_price": 103.0
+    },
+    {
+      "location": "Ambalipura",
+      "count": 16,
+      "median_price_per_sqft": 6085.858585858587,
+      "median_price": 79.5
+    },
+    {
+      "location": "Billekahalli",
+      "count": 10,
+      "median_price_per_sqft": 6005.78947368421,
+      "median_price": 63.5
+    },
+    {
+      "location": "Hennur Road",
+      "count": 108,
+      "median_price_per_sqft": 5996.641986172672,
+      "median_price": 86.845
+    },
+    {
+      "location": "Kasturi Nagar",
+      "count": 8,
+      "median_price_per_sqft": 5949.13714804723,
+      "median_price": 90.25
+    },
+    {
+      "location": "TC Palaya",
+      "count": 24,
+      "median_price_per_sqft": 5912.031591329189,
+      "median_price": 64.5
+    },
+    {
+      "location": "Nagasandra",
+      "count": 4,
+      "median_price_per_sqft": 5899.621212121212,
+      "median_price": 93.0
+    },
+    {
+      "location": "Banashankari",
+      "count": 49,
+      "median_price_per_sqft": 5864.661654135339,
+      "median_price": 77.0
+    },
+    {
+      "location": "Bellandur",
+      "count": 53,
+      "median_price_per_sqft": 5851.851851851852,
+      "median_price": 72.0
+    },
+    {
+      "location": "ISRO Layout",
+      "count": 6,
+      "median_price_per_sqft": 5840.909090909091,
+      "median_price": 64.0
+    },
+    {
+      "location": "Banjara Layout",
+      "count": 3,
+      "median_price_per_sqft": 5833.333333333333,
+      "median_price": 70.0
+    },
+    {
+      "location": "Sahakara Nagar",
+      "count": 29,
+      "median_price_per_sqft": 5833.333333333333,
+      "median_price": 69.85
+    },
+    {
+      "location": "Kannamangala",
+      "count": 12,
+      "median_price_per_sqft": 5822.945239028213,
+      "median_price": 73.5
+    },
+    {
+      "location": "Kathriguppe",
+      "count": 19,
+      "median_price_per_sqft": 5800.0,
+      "median_price": 77.99
+    },
+    {
+      "location": "Bhoganhalli",
+      "count": 22,
+      "median_price_per_sqft": 5798.926628071657,
+      "median_price": 77.93
+    },
+    {
+      "location": "Kasavanhalli",
+      "count": 53,
+      "median_price_per_sqft": 5785.837651122625,
+      "median_price": 80.0
+    },
+    {
+      "location": "Somasundara Palya",
+      "count": 11,
+      "median_price_per_sqft": 5757.575757575758,
+      "median_price": 70.0
+    },
+    {
+      "location": "Yelahanka",
+      "count": 87,
+      "median_price_per_sqft": 5752.857142857143,
+      "median_price": 82.0
+    },
+    {
+      "location": "Hoodi",
+      "count": 37,
+      "median_price_per_sqft": 5747.126436781609,
+      "median_price": 71.74
+    },
+    {
+      "location": "Sector 2 HSR Layout",
+      "count": 8,
+      "median_price_per_sqft": 5736.9130941965595,
+      "median_price": 77.5
+    },
+    {
+      "location": "Narayanapura",
+      "count": 8,
+      "median_price_per_sqft": 5727.619855748833,
+      "median_price": 89.04
+    },
+    {
+      "location": "Ardendale",
+      "count": 18,
+      "median_price_per_sqft": 5714.285714285715,
+      "median_price": 97.5
+    },
+    {
+      "location": "Marathahalli",
+      "count": 116,
+      "median_price_per_sqft": 5662.225705329154,
+      "median_price": 70.0
+    },
+    {
+      "location": "Kadugodi",
+      "count": 26,
+      "median_price_per_sqft": 5642.105263157895,
+      "median_price": 81.0
+    },
+    {
+      "location": "Gubbalala",
+      "count": 12,
+      "median_price_per_sqft": 5576.572092251535,
+      "median_price": 81.0
+    },
+    {
+      "location": "Bannerghatta Road",
+      "count": 108,
+      "median_price_per_sqft": 5576.190476190477,
+      "median_price": 69.0
+    },
+    {
+      "location": "Kudlu Gate",
+      "count": 28,
+      "median_price_per_sqft": 5570.032573289902,
+      "median_price": 81.27000000000001
+    },
+    {
+      "location": "Kadubeesanahalli",
+      "count": 10,
+      "median_price_per_sqft": 5563.829896695065,
+      "median_price": 76.5
+    },
+    {
+      "location": "Hulimavu",
+      "count": 39,
+      "median_price_per_sqft": 5528.846153846154,
+      "median_price": 69.0
+    },
+    {
+      "location": "Subramanyapura",
+      "count": 22,
+      "median_price_per_sqft": 5524.780349194976,
+      "median_price": 58.0
+    },
+    {
+      "location": "HBR Layout",
+      "count": 11,
+      "median_price_per_sqft": 5516.8408826945415,
+      "median_price": 95.0
+    },
+    {
+      "location": "Ramagondanahalli",
+      "count": 38,
+      "median_price_per_sqft": 5489.020381328073,
+      "median_price": 54.55
+    },
+    {
+      "location": "Yelachenahalli",
+      "count": 11,
+      "median_price_per_sqft": 5454.545454545455,
+      "median_price": 72.0
+    },
+    {
+      "location": "Kumaraswami Layout",
+      "count": 12,
+      "median_price_per_sqft": 5446.9638658013855,
+      "median_price": 81.5
+    },
+    {
+      "location": "BEML Layout",
+      "count": 7,
+      "median_price_per_sqft": 5443.886097152429,
+      "median_price": 65.0
+    },
+    {
+      "location": "Margondanahalli",
+      "count": 14,
+      "median_price_per_sqft": 5430.555555555556,
+      "median_price": 62.5
+    },
+    {
+      "location": "Kalyan nagar",
+      "count": 13,
+      "median_price_per_sqft": 5425.709515859767,
+      "median_price": 70.0
+    },
+    {
+      "location": "BTM Layout",
+      "count": 13,
+      "median_price_per_sqft": 5418.38134430727,
+      "median_price": 75.0
+    },
+    {
+      "location": "Jigani",
+      "count": 26,
+      "median_price_per_sqft": 5416.8923799205495,
+      "median_price": 51.0
+    },
+    {
+      "location": "Vittasandra",
+      "count": 31,
+      "median_price_per_sqft": 5353.455123113583,
+      "median_price": 67.4
+    },
+    {
+      "location": "Nagarbhavi",
+      "count": 24,
+      "median_price_per_sqft": 5343.137254901961,
+      "median_price": 59.0
+    },
+    {
+      "location": "Kanakpura Road",
+      "count": 86,
+      "median_price_per_sqft": 5307.692307692308,
+      "median_price": 69.0
+    },
+    {
+      "location": "Dasanapura",
+      "count": 9,
+      "median_price_per_sqft": 5287.713841368584,
+      "median_price": 42.0
+    },
+    {
+      "location": "LB Shastri Nagar",
+      "count": 5,
+      "median_price_per_sqft": 5236.486486486487,
+      "median_price": 55.0
+    },
+    {
+      "location": "Electronic City",
+      "count": 159,
+      "median_price_per_sqft": 5216.666666666667,
+      "median_price": 63.43
+    },
+    {
+      "location": "Mallasandra",
+      "count": 12,
+      "median_price_per_sqft": 5209.909909909909,
+      "median_price": 70.0
+    },
+    {
+      "location": "Kaggalipura",
+      "count": 10,
+      "median_price_per_sqft": 5203.007518796992,
+      "median_price": 47.5
+    },
+    {
+      "location": "Tindlu",
+      "count": 8,
+      "median_price_per_sqft": 5185.571224197834,
+      "median_price": 65.0
+    },
+    {
+      "location": "Kenchenahalli",
+      "count": 10,
+      "median_price_per_sqft": 5174.859378821227,
+      "median_price": 58.0
+    },
+    {
+      "location": "Magadi Road",
+      "count": 11,
+      "median_price_per_sqft": 5159.332321699545,
+      "median_price": 51.89
+    },
+    {
+      "location": "Banaswadi",
+      "count": 12,
+      "median_price_per_sqft": 5158.55059972707,
+      "median_price": 58.5
+    },
+    {
+      "location": "Akshaya Nagar",
+      "count": 43,
+      "median_price_per_sqft": 5144.404332129964,
+      "median_price": 75.0
+    },
+    {
+      "location": "CV Raman Nagar",
+      "count": 23,
+      "median_price_per_sqft": 5140.186915887851,
+      "median_price": 58.0
+    },
+    {
+      "location": "AECS Layout",
+      "count": 7,
+      "median_price_per_sqft": 5092.592592592592,
+      "median_price": 55.0
+    },
+    {
+      "location": "Kaval Byrasandra",
+      "count": 16,
+      "median_price_per_sqft": 5091.39248919907,
+      "median_price": 51.0
+    },
+    {
+      "location": "5th Phase JP Nagar",
+      "count": 24,
+      "median_price_per_sqft": 5086.206896551725,
+      "median_price": 60.0
+    },
+    {
+      "location": "Kanakapura",
+      "count": 25,
+      "median_price_per_sqft": 5063.291139240507,
+      "median_price": 59.0
+    },
+    {
+      "location": "Electronics City Phase 1",
+      "count": 42,
+      "median_price_per_sqft": 5062.554785241852,
+      "median_price": 59.879999999999995
+    },
+    {
+      "location": "Devanahalli",
+      "count": 25,
+      "median_price_per_sqft": 5025.553662691653,
+      "median_price": 59.0
+    },
+    {
+      "location": "Budigere",
+      "count": 37,
+      "median_price_per_sqft": 5022.601707684581,
+      "median_price": 58.0
+    },
+    {
+      "location": "Banashankari Stage III",
+      "count": 16,
+      "median_price_per_sqft": 5018.518518518518,
+      "median_price": 64.0
+    },
+    {
+      "location": "Pattandur Agrahara",
+      "count": 8,
+      "median_price_per_sqft": 5018.518518518518,
+      "median_price": 64.175
+    },
+    {
+      "location": "Mysore Road",
+      "count": 26,
+      "median_price_per_sqft": 5018.019665617401,
+      "median_price": 50.927499999999995
+    },
+    {
+      "location": "Banashankari Stage VI",
+      "count": 8,
+      "median_price_per_sqft": 5014.952475080961,
+      "median_price": 69.9225
+    },
+    {
+      "location": "Battarahalli",
+      "count": 16,
+      "median_price_per_sqft": 5013.944648033692,
+      "median_price": 73.945
+    },
+    {
+      "location": "Arekere",
+      "count": 11,
+      "median_price_per_sqft": 5000.0,
+      "median_price": 55.0
+    },
+    {
+      "location": "Rachenahalli",
+      "count": 27,
+      "median_price_per_sqft": 5000.0,
+      "median_price": 52.5
+    },
+    {
+      "location": "Shampura",
+      "count": 6,
+      "median_price_per_sqft": 5000.0,
+      "median_price": 72.5
+    },
+    {
+      "location": "Hosa Road",
+      "count": 29,
+      "median_price_per_sqft": 4998.75,
+      "median_price": 61.0
+    },
+    {
+      "location": "Jalahalli East",
+      "count": 6,
+      "median_price_per_sqft": 4997.334348819497,
+      "median_price": 52.0
+    },
+    {
+      "location": "Kalena Agrahara",
+      "count": 22,
+      "median_price_per_sqft": 4992.012779552715,
+      "median_price": 70.0
+    },
+    {
+      "location": "Dasarahalli",
+      "count": 10,
+      "median_price_per_sqft": 4976.757772810404,
+      "median_price": 63.5
+    },
+    {
+      "location": "Choodasandra",
+      "count": 17,
+      "median_price_per_sqft": 4965.517241379311,
+      "median_price": 59.0
+    },
+    {
+      "location": "Nehru Nagar",
+      "count": 9,
+      "median_price_per_sqft": 4964.5390070921985,
+      "median_price": 81.0
+    },
+    {
+      "location": "5th Block Hbr Layout",
+      "count": 4,
+      "median_price_per_sqft": 4951.297880516118,
+      "median_price": 62.5
+    },
+    {
+      "location": "Bharathi Nagar",
+      "count": 8,
+      "median_price_per_sqft": 4946.162492921678,
+      "median_price": 68.0
+    },
+    {
+      "location": "Sonnenahalli",
+      "count": 12,
+      "median_price_per_sqft": 4940.4171303165185,
+      "median_price": 53.265
+    },
+    {
+      "location": "Kothanur",
+      "count": 49,
+      "median_price_per_sqft": 4937.238493723849,
+      "median_price": 69.0
+    },
+    {
+      "location": "Ramamurthy Nagar",
+      "count": 39,
+      "median_price_per_sqft": 4920.0,
+      "median_price": 50.79
+    },
+    {
+      "location": "Kodigehaali",
+      "count": 10,
+      "median_price_per_sqft": 4916.803991577405,
+      "median_price": 55.5
+    },
+    {
+      "location": "Vidyaranyapura",
+      "count": 21,
+      "median_price_per_sqft": 4909.090909090909,
+      "median_price": 54.0
+    },
+    {
+      "location": "9th Phase JP Nagar",
+      "count": 18,
+      "median_price_per_sqft": 4900.205624343555,
+      "median_price": 54.18
+    },
+    {
+      "location": "Begur",
+      "count": 12,
+      "median_price_per_sqft": 4879.490155563775,
+      "median_price": 64.0
+    },
+    {
+      "location": "Amruthahalli",
+      "count": 17,
+      "median_price_per_sqft": 4870.12987012987,
+      "median_price": 55.0
+    },
+    {
+      "location": "Singasandra",
+      "count": 14,
+      "median_price_per_sqft": 4847.793706944703,
+      "median_price": 60.0
+    },
+    {
+      "location": "Munnekollal",
+      "count": 12,
+      "median_price_per_sqft": 4847.617967332124,
+      "median_price": 55.785
+    },
+    {
+      "location": "HSR Layout",
+      "count": 39,
+      "median_price_per_sqft": 4826.46420824295,
+      "median_price": 60.0
+    },
+    {
+      "location": "Hormavu",
+      "count": 47,
+      "median_price_per_sqft": 4823.15112540193,
+      "median_price": 53.7
+    },
+    {
+      "location": "Kengeri",
+      "count": 29,
+      "median_price_per_sqft": 4820.936639118458,
+      "median_price": 45.0
+    },
+    {
+      "location": "NRI Layout",
+      "count": 9,
+      "median_price_per_sqft": 4792.332268370607,
+      "median_price": 75.0
+    },
+    {
+      "location": "Sultan Palaya",
+      "count": 6,
+      "median_price_per_sqft": 4789.719626168224,
+      "median_price": 57.0
+    },
+    {
+      "location": "Murugeshpalya",
+      "count": 11,
+      "median_price_per_sqft": 4774.193548387097,
+      "median_price": 75.0
+    },
+    {
+      "location": "Kambipura",
+      "count": 16,
+      "median_price_per_sqft": 4699.886749716874,
+      "median_price": 41.5
+    },
+    {
+      "location": "Nagavara",
+      "count": 11,
+      "median_price_per_sqft": 4696.0705693664795,
+      "median_price": 58.56
+    },
+    {
+      "location": "Mahadevpura",
+      "count": 20,
+      "median_price_per_sqft": 4694.654674891573,
+      "median_price": 58.0
+    },
+    {
+      "location": "ITPL",
+      "count": 7,
+      "median_price_per_sqft": 4676.666666666667,
+      "median_price": 61.52
+    },
+    {
+      "location": "Kodichikkanahalli",
+      "count": 18,
+      "median_price_per_sqft": 4629.62962962963,
+      "median_price": 54.5
+    },
+    {
+      "location": "Seegehalli",
+      "count": 16,
+      "median_price_per_sqft": 4617.1454175311455,
+      "median_price": 65.0
+    },
+    {
+      "location": "Garudachar Palya",
+      "count": 14,
+      "median_price_per_sqft": 4589.622641509433,
+      "median_price": 52.775
+    },
+    {
+      "location": "Bommanahalli",
+      "count": 13,
+      "median_price_per_sqft": 4568.9655172413795,
+      "median_price": 50.0
+    },
+    {
+      "location": "Yelahanka New Town",
+      "count": 26,
+      "median_price_per_sqft": 4546.570397111913,
+      "median_price": 32.0
+    },
+    {
+      "location": "Haralur Road",
+      "count": 116,
+      "median_price_per_sqft": 4529.914529914529,
+      "median_price": 57.0
+    },
+    {
+      "location": "Hennur",
+      "count": 39,
+      "median_price_per_sqft": 4527.4027005559965,
+      "median_price": 55.5
+    },
+    {
+      "location": "GM Palaya",
+      "count": 8,
+      "median_price_per_sqft": 4509.567187198766,
+      "median_price": 65.0
+    },
+    {
+      "location": "NGR Layout",
+      "count": 8,
+      "median_price_per_sqft": 4500.226244343891,
+      "median_price": 45.9
+    },
+    {
+      "location": "Malleshpalya",
+      "count": 12,
+      "median_price_per_sqft": 4481.562614092734,
+      "median_price": 51.0
+    },
+    {
+      "location": "Laggere",
+      "count": 5,
+      "median_price_per_sqft": 4464.285714285715,
+      "median_price": 60.0
+    },
+    {
+      "location": "Kogilu",
+      "count": 17,
+      "median_price_per_sqft": 4443.859649122807,
+      "median_price": 50.66
+    },
+    {
+      "location": "8th Phase JP Nagar",
+      "count": 33,
+      "median_price_per_sqft": 4423.076923076923,
+      "median_price": 48.0
+    },
+    {
+      "location": "Rayasandra",
+      "count": 16,
+      "median_price_per_sqft": 4420.3747072599535,
+      "median_price": 59.5
+    },
+    {
+      "location": "Gottigere",
+      "count": 33,
+      "median_price_per_sqft": 4400.0,
+      "median_price": 52.0
+    },
+    {
+      "location": "Devarachikkanahalli",
+      "count": 13,
+      "median_price_per_sqft": 4398.826979472141,
+      "median_price": 47.0
+    },
+    {
+      "location": "Kaggadasapura",
+      "count": 39,
+      "median_price_per_sqft": 4396.135265700483,
+      "median_price": 50.0
+    },
+    {
+      "location": "Dodda Nekkundi",
+      "count": 25,
+      "median_price_per_sqft": 4365.079365079365,
+      "median_price": 52.0
+    },
+    {
+      "location": "Chikkalasandra",
+      "count": 16,
+      "median_price_per_sqft": 4350.387596899225,
+      "median_price": 50.0
+    },
+    {
+      "location": "Gollarapalya Hosahalli",
+      "count": 10,
+      "median_price_per_sqft": 4326.135501448476,
+      "median_price": 55.0
+    },
+    {
+      "location": "Pai Layout",
+      "count": 15,
+      "median_price_per_sqft": 4304.635761589404,
+      "median_price": 50.0
+    },
+    {
+      "location": "Varthur",
+      "count": 41,
+      "median_price_per_sqft": 4299.071207430341,
+      "median_price": 55.0
+    },
+    {
+      "location": "Kudlu",
+      "count": 23,
+      "median_price_per_sqft": 4296.875,
+      "median_price": 44.0
+    },
+    {
+      "location": "Chikka Tirupathi",
+      "count": 11,
+      "median_price_per_sqft": 4285.714285714285,
+      "median_price": 120.0
+    },
+    {
+      "location": "Anandapura",
+      "count": 16,
+      "median_price_per_sqft": 4274.393806602396,
+      "median_price": 49.0
+    },
+    {
+      "location": "Gunjur",
+      "count": 19,
+      "median_price_per_sqft": 4272.064777327935,
+      "median_price": 52.76
+    },
+    {
+      "location": "KR Puram",
+      "count": 61,
+      "median_price_per_sqft": 4199.565960197628,
+      "median_price": 46.55
+    },
+    {
+      "location": "Vishveshwarya Layout",
+      "count": 4,
+      "median_price_per_sqft": 4190.476190476191,
+      "median_price": 82.5
+    },
+    {
+      "location": "Uttarahalli",
+      "count": 106,
+      "median_price_per_sqft": 4177.777777777777,
+      "median_price": 47.0
+    },
+    {
+      "location": "Horamavu Agara",
+      "count": 22,
+      "median_price_per_sqft": 4162.723322066635,
+      "median_price": 42.14
+    },
+    {
+      "location": "Poorna Pragna Layout",
+      "count": 6,
+      "median_price_per_sqft": 4149.025487256371,
+      "median_price": 46.39
+    },
+    {
+      "location": "Varthur Road",
+      "count": 8,
+      "median_price_per_sqft": 4135.325365205843,
+      "median_price": 45.905
+    },
+    {
+      "location": "Bisuvanahalli",
+      "count": 32,
+      "median_price_per_sqft": 4129.84496124031,
+      "median_price": 43.5
+    },
+    {
+      "location": "Raja Rajeshwari Nagar",
+      "count": 116,
+      "median_price_per_sqft": 4126.031712542787,
+      "median_price": 48.79
+    },
+    {
+      "location": "Kengeri Satellite Town",
+      "count": 23,
+      "median_price_per_sqft": 4095.2380952380954,
+      "median_price": 42.0
+    },
+    {
+      "location": "Abbigere",
+      "count": 15,
+      "median_price_per_sqft": 4093.0817610062895,
+      "median_price": 40.39
+    },
+    {
+      "location": "Horamavu Banaswadi",
+      "count": 21,
+      "median_price_per_sqft": 4048.7421383647797,
+      "median_price": 50.0
+    },
+    {
+      "location": "Babusapalaya",
+      "count": 15,
+      "median_price_per_sqft": 4022.787028921998,
+      "median_price": 46.0
+    },
+    {
+      "location": "Kothannur",
+      "count": 9,
+      "median_price_per_sqft": 3999.1708126036483,
+      "median_price": 47.88
+    },
+    {
+      "location": "Doddakallasandra",
+      "count": 6,
+      "median_price_per_sqft": 3999.0671641791046,
+      "median_price": 40.7
+    },
+    {
+      "location": "Parappana Agrahara",
+      "count": 13,
+      "median_price_per_sqft": 3936.348408710218,
+      "median_price": 47.0
+    },
+    {
+      "location": "Vishwapriya Layout",
+      "count": 4,
+      "median_price_per_sqft": 3926.073926073926,
+      "median_price": 33.0
+    },
+    {
+      "location": "Bommasandra",
+      "count": 28,
+      "median_price_per_sqft": 3917.4603174603176,
+      "median_price": 40.445
+    },
+    {
+      "location": "Sompura",
+      "count": 7,
+      "median_price_per_sqft": 3878.787878787879,
+      "median_price": 41.0
+    },
+    {
+      "location": "Yelenahalli",
+      "count": 8,
+      "median_price_per_sqft": 3823.75,
+      "median_price": 46.644999999999996
+    },
+    {
+      "location": "Anekal",
+      "count": 14,
+      "median_price_per_sqft": 3739.1304347826085,
+      "median_price": 31.0
+    },
+    {
+      "location": "Begur Road",
+      "count": 52,
+      "median_price_per_sqft": 3700.0,
+      "median_price": 44.565
+    },
+    {
+      "location": "Channasandra",
+      "count": 32,
+      "median_price_per_sqft": 3693.6228650664207,
+      "median_price": 38.17
+    },
+    {
+      "location": "Sarjapur",
+      "count": 57,
+      "median_price_per_sqft": 3684.2105263157896,
+      "median_price": 43.1
+    },
+    {
+      "location": "Neeladri Nagar",
+      "count": 12,
+      "median_price_per_sqft": 3650.943396226415,
+      "median_price": 36.5
+    },
+    {
+      "location": "Doddathoguru",
+      "count": 22,
+      "median_price_per_sqft": 3628.887129283041,
+      "median_price": 36.25
+    },
+    {
+      "location": "Mico Layout",
+      "count": 10,
+      "median_price_per_sqft": 3621.527777777778,
+      "median_price": 43.5
+    },
+    {
+      "location": "Chikkabanavar",
+      "count": 7,
+      "median_price_per_sqft": 3561.3870665417057,
+      "median_price": 65.0
+    },
+    {
+      "location": "Anjanapura",
+      "count": 12,
+      "median_price_per_sqft": 3518.37588028169,
+      "median_price": 39.5
+    },
+    {
+      "location": "2nd Phase Judicial Layout",
+      "count": 8,
+      "median_price_per_sqft": 3500.0,
+      "median_price": 47.25
+    },
+    {
+      "location": "Vasanthapura",
+      "count": 7,
+      "median_price_per_sqft": 3499.497487437186,
+      "median_price": 36.28
+    },
+    {
+      "location": "Banashankari Stage V",
+      "count": 11,
+      "median_price_per_sqft": 3456.038647342996,
+      "median_price": 49.0
+    },
+    {
+      "location": "Hoskote",
+      "count": 10,
+      "median_price_per_sqft": 3356.7909922589724,
+      "median_price": 36.5
+    },
+    {
+      "location": "Kereguddadahalli",
+      "count": 10,
+      "median_price_per_sqft": 3343.5025617140195,
+      "median_price": 32.0
+    },
+    {
+      "location": "Dommasandra",
+      "count": 5,
+      "median_price_per_sqft": 3293.293293293293,
+      "median_price": 32.9
+    },
+    {
+      "location": "Sarjapura - Attibele Road",
+      "count": 14,
+      "median_price_per_sqft": 3270.604764325244,
+      "median_price": 41.475
+    },
+    {
+      "location": "Electronic City Phase II",
+      "count": 89,
+      "median_price_per_sqft": 3137.2549019607845,
+      "median_price": 34.0
+    },
+    {
+      "location": "Kammasandra",
+      "count": 18,
+      "median_price_per_sqft": 2993.364197530864,
+      "median_price": 28.645
+    },
+    {
+      "location": "Bommasandra Industrial Area",
+      "count": 13,
+      "median_price_per_sqft": 2888.0,
+      "median_price": 32.49
+    },
+    {
+      "location": "Attibele",
+      "count": 25,
+      "median_price_per_sqft": 2875.0,
+      "median_price": 13.0
+    },
+    {
+      "location": "Ananth Nagar",
+      "count": 24,
+      "median_price_per_sqft": 2831.939791164031,
+      "median_price": 25.99
+    },
+    {
+      "location": "Chandapura",
+      "count": 39,
+      "median_price_per_sqft": 2700.487804878049,
+      "median_price": 25.0
+    }
+  ],
+  "dataset": {
+    "rows_raw": 13320,
+    "rows_used": 7020,
+    "locations": 240,
+    "features": [
+      "total_sqft",
+      "bath",
+      "bhk",
+      "balcony",
+      "sqft_per_bhk",
+      "location",
+      "ready_to_move"
+    ],
+    "source": "Bengaluru_House_Data.csv"
+  },
+  "defaults": {
+    "balcony": 2.0,
+    "ready_to_move": 1
+  }
+}

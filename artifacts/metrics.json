@@ -1,0 +1,201 @@
+{
+  "models": [
+    {
+      "model": "baseline_linear",
+      "status": "ok",
+      "note": "The original notebook's recipe: area + rooms + one-hot locality.",
+      "best_params": {},
+      "cv_r2_mean": 0.859237,
+      "cv_r2_std": 0.0,
+      "cv_r2_scores": [
+        0.859237
+      ],
+      "holdout_r2": 0.773961,
+      "holdout_rmse": 50.814587,
+      "holdout_mae": 18.652032
+    },
+    {
+      "model": "linear_regression",
+      "status": "ok",
+      "note": "Same encoding as the baseline, with the extra features.",
+      "best_params": {},
+      "cv_r2_mean": 0.85723,
+      "cv_r2_std": 0.0,
+      "cv_r2_scores": [
+        0.85723
+      ],
+      "holdout_r2": 0.789584,
+      "holdout_rmse": 49.027062,
+      "holdout_mae": 18.45807
+    },
+    {
+      "model": "ridge",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__alpha": 0.1
+      },
+      "cv_r2_mean": 0.817783,
+      "cv_r2_std": 0.045693,
+      "cv_r2_scores": [
+        0.857235,
+        0.854551,
+        0.815296,
+        0.744048
+      ],
+      "holdout_r2": 0.788698,
+      "holdout_rmse": 49.130093,
+      "holdout_mae": 18.46499
+    },
+    {
+      "model": "lasso",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__alpha": 0.1
+      },
+      "cv_r2_mean": 0.745738,
+      "cv_r2_std": 0.058082,
+      "cv_r2_scores": [
+        0.826269,
+        0.719485,
+        0.69146
+      ],
+      "holdout_r2": 0.747359,
+      "holdout_rmse": 53.721485,
+      "holdout_mae": 21.399423
+    },
+    {
+      "model": "random_forest",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "cv_r2_mean": 0.798564,
+      "cv_r2_std": 0.027687,
+      "cv_r2_scores": [
+        0.828824,
+        0.770869,
+        0.823554,
+        0.771009
+      ],
+      "holdout_r2": 0.653013,
+      "holdout_rmse": 62.958313,
+      "holdout_mae": 17.310771
+    },
+    {
+      "model": "extra_trees",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "cv_r2_mean": 0.809235,
+      "cv_r2_std": 0.013284,
+      "cv_r2_scores": [
+        0.824657,
+        0.796497,
+        0.820184,
+        0.795602
+      ],
+      "holdout_r2": 0.723326,
+      "holdout_rmse": 56.218645,
+      "holdout_mae": 16.609291
+    },
+    {
+      "model": "gradient_boosting",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__learning_rate": 0.1,
+        "model__max_depth": 3,
+        "model__n_estimators": 300
+      },
+      "cv_r2_mean": 0.847708,
+      "cv_r2_std": 0.007885,
+      "cv_r2_scores": [
+        0.839823,
+        0.855593
+      ],
+      "holdout_r2": 0.68374,
+      "holdout_rmse": 60.106058,
+      "holdout_mae": 18.565714
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_leaf_nodes": 63
+      },
+      "cv_r2_mean": 0.73626,
+      "cv_r2_std": 0.00174,
+      "cv_r2_scores": [
+        0.737832,
+        0.738005,
+        0.735346,
+        0.733859
+      ],
+      "holdout_r2": 0.665671,
+      "holdout_rmse": 61.799248,
+      "holdout_mae": 20.507331
+    },
+    {
+      "model": "local_scaling_linear",
+      "status": "ok",
+      "note": "Every locality learns its own price slope, not just an offset.",
+      "best_params": {},
+      "cv_r2_mean": 0.890135,
+      "cv_r2_std": 0.0,
+      "cv_r2_scores": [
+        0.890135
+      ],
+      "holdout_r2": 0.9122,
+      "holdout_rmse": 31.669632,
+      "holdout_mae": 14.974218
+    },
+    {
+      "model": "local_scaling_ridge",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__alpha": 100.0
+      },
+      "cv_r2_mean": 0.894005,
+      "cv_r2_std": 0.003855,
+      "cv_r2_scores": [
+        0.890268,
+        0.890971,
+        0.89481,
+        0.899974
+      ],
+      "holdout_r2": 0.886121,
+      "holdout_rmse": 36.067735,
+      "holdout_mae": 15.162432
+    },
+    {
+      "model": "local_scaling_lasso",
+      "status": "ok",
+      "note": "",
+      "best_params": {
+        "model__alpha": 0.1
+      },
+      "cv_r2_mean": 0.630284,
+      "cv_r2_std": 0.370136,
+      "cv_r2_scores": [
+        0.897474,
+        0.879666,
+        0.74683,
+        -0.002834
+      ],
+      "holdout_r2": 0.900308,
+      "holdout_rmse": 33.746296,
+      "holdout_mae": 15.219757
+    }
+  ],
+  "winner": "local_scaling_ridge"
+}

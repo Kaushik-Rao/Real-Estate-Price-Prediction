@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Ruff
+        run: ruff check .
+
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Run the test suite
+        run: pytest -q
+
+  train:
+    name: Train and verify the model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Train the model
+        run: python -m realestate.train
+      - name: Check the published score
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          metadata = json.loads(Path("artifacts/metadata.json").read_text())
+          r2 = metadata["metrics"]["r2"]
+          baseline = metadata["baseline"]["published_holdout_r2"]
+          mean_r2 = metadata["stability"][metadata["model_name"]]["r2_mean"]
+
+          print(f"winner          : {metadata['model_name']}")
+          print(f"holdout R2      : {r2:.4f}")
+          print(f"mean R2 (5 seeds): {mean_r2:.4f}")
+          print(f"published base  : {baseline:.4f}")
+
+          assert r2 > baseline, f"holdout R2 {r2} did not beat {baseline}"
+          assert mean_r2 > baseline, f"mean R2 {mean_r2} did not beat {baseline}"
+          PY
+      - name: Upload the benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-metrics
+          path: artifacts/metrics.json
+          if-no-files-found: error

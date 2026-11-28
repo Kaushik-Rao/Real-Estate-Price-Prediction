@@ -1,0 +1,11 @@
+# Runtime dependencies -- pinned so the model artifact loads identically
+# on every machine (the joblib file records the exact versions it was
+# trained with).
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+scikit-learn==1.9.1
+pandas==2.3.3
+numpy==2.4.6
+scipy==1.17.1
+joblib==1.6.0
