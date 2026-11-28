@@ -366,7 +366,7 @@ The image runs as a non-root user and ships a health check that polls
 
 ### Continuous integration
 
-Every push runs three jobs on GitHub Actions:
+Every push runs three job groups on GitHub Actions — five runners in total:
 
 1. **Lint** — `ruff check .`
 2. **Test** — the full suite on Python 3.11, 3.12 and 3.13
