@@ -54,6 +54,10 @@ ignore = ["E501"]
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["tests"]
+# The `realestate` package lives at the repo root and is not installed into
+# the environment, so the root has to be importable. `python -m pytest`
+# puts it on sys.path implicitly; the `pytest` console script does not.
+pythonpath = ["."]
 addopts = "-ra --strict-markers"
 filterwarnings = [
     "ignore::DeprecationWarning",
