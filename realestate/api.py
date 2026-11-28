@@ -8,7 +8,7 @@ The app serves two things from one process:
 
 * the JSON API under ``/api`` (plus unprefixed aliases, so the same app works
   behind a Vercel rewrite that hands the function the original path);
-* the static single-page app in ``web/`` at ``/``.
+* the static single-page app in ``public/`` at ``/``.
 """
 
 from __future__ import annotations
@@ -183,7 +183,7 @@ async def lifespan(app: FastAPI):
 def create_app(serve_static: bool = False) -> FastAPI:
     """Build the FastAPI application.
 
-    ``serve_static`` mounts the ``web/`` SPA at ``/``. It is enabled by default
+    ``serve_static`` mounts the ``public/`` SPA at ``/``. It is enabled by default
     for local and Docker runs; on Vercel the static assets are promoted to the
     CDN instead.
     """
@@ -329,16 +329,21 @@ def create_app(serve_static: bool = False) -> FastAPI:
     # Static SPA -- mounted last so it never shadows an API route.
     # FastAPI registers /docs and /openapi.json when the app is
     # constructed, so they are matched before this mount.
+    #
+    # On Vercel this is switched off: the platform serves the root-level
+    # `public/` directory from its CDN by itself, and Vercel's docs are
+    # explicit that the application must not mount that directory.
     # ------------------------------------------------------------------
     if serve_static and WEB_DIR.exists():
         if hasattr(app, "frontend"):
-            # Vercel's FastAPI preset promotes the directory to its CDN.
             # The path must be absolute: FastAPI resolves a relative
             # directory against the current working directory, which is
             # not the project root on every launcher.
             app.frontend("/", directory=str(WEB_DIR))
         else:
-            app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")
+            app.mount(
+                "/", StaticFiles(directory=str(WEB_DIR), html=True), name="web"
+            )
     else:
 
         @app.get("/", include_in_schema=False)
@@ -353,4 +358,15 @@ def create_app(serve_static: bool = False) -> FastAPI:
     return app
 
 
-app = create_app(serve_static=os.environ.get("SERVE_STATIC", "1") == "1")
+def _serve_static_by_default() -> bool:
+    """Serve the interface from the app unless the platform already does.
+
+    Vercel sets ``VERCEL=1`` in every function, and it serves ``public/``
+    from the CDN on its own.
+    """
+    if "VERCEL" in os.environ:
+        return False
+    return os.environ.get("SERVE_STATIC", "1") == "1"
+
+
+app = create_app(serve_static=_serve_static_by_default())

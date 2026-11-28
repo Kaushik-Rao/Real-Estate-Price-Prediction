@@ -14,7 +14,7 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY realestate/ ./realestate/
-COPY web/ ./web/
+COPY public/ ./public/
 COPY artifacts/ ./artifacts/
 COPY app.py ./
 

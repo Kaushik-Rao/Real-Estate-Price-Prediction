@@ -14,7 +14,10 @@ PACKAGE_ROOT = Path(__file__).resolve().parent
 PROJECT_ROOT = PACKAGE_ROOT.parent
 
 DATA_FILE = PROJECT_ROOT / "Bengaluru_House_Data.csv"
-WEB_DIR = PROJECT_ROOT / "web"
+# The static interface. Vercel serves a root-level ``public/`` directory from
+# its CDN without any help from the application, so this is the same folder
+# the platform picks up on its own.
+WEB_DIR = PROJECT_ROOT / "public"
 
 ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
 MODEL_FILE = ARTIFACTS_DIR / "model.joblib"

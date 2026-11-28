@@ -284,7 +284,7 @@ Real-Estate-Price-Prediction/
 │   ├── train.py              # Benchmark, stability check, artifact generation
 │   ├── inference.py          # Load artifacts, predict, compare, explain
 │   └── api.py                # FastAPI app factory, schemas, routes
-├── web/                      # Zero-build interface
+├── public/                   # Zero-build interface (Vercel serves this from its CDN)
 │   ├── index.html
 │   ├── styles.css
 │   └── app.js
@@ -351,7 +351,7 @@ The app runs at **https://real-estate-price-prediction-chi.vercel.app** and
 deploys from the `main` branch — every push triggers a new build.
 
 The project uses Vercel's FastAPI framework preset, so a single `app.py` at the
-repo root serves the API while `web/` is promoted to the CDN. `vercel.json`
+repo root serves the API while `public/` is promoted to the CDN. `vercel.json`
 pins the runtime and excludes the tests, notebook and dataset from the bundle.
 
 ### Docker
